@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Jeu à codes</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2 id="question">Entrez le premier code trouver sur la lettre de départ</h2>
+    <input type="text" id="answer" placeholder="Code...">
+    <br>
+    <button onclick="validate()">Valider</button>
+    <div id="message"></div>
+</div>
+
+<script>
+let step = 1;
+
+const code1 = "473";
+const code2 = "299";
+
+function validate() {
+    let input = document.getElementById("answer").value.trim();
+    let message = document.getElementById("message");
+
+    if(step === 1) {
+        if(input === code1) {
+            step = 2;
+            document.getElementById("question").textContent = "Entrez le second code trouver sur la carte étoilé";
+            document.getElementById("answer").value = "";
+            message.textContent = "";
+        } else {
+            lose();
+        }
+    } 
+    else if(step === 2) {
+        if(input === code2) {
+            win();
+        } else {
+            lose();
+        }
+    }
+}
+
+function lose() {
+    document.getElementById("message").textContent = "❌ Perdu";
+    document.getElementById("message").style.color = "red";
+}
+
+function win() {
+    document.getElementById("question").textContent = "✔️ Bravo";
+    document.getElementById("answer").style.display = "none";
+    document.querySelector("button").style.display = "none";
+
+    document.getElementById("message").textContent = "Le second numéro est le 8";
+    document.getElementById("message").style.color = "lightgreen";
+}
+</script>
+
+</body>
+</html>
